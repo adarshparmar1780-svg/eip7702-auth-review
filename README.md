@@ -48,6 +48,16 @@ py .\\eip7702_auth_review.py .\\examples\\rpc-error-response.json
 
 The tool should print an input error containing the provider's code and message, then exit with code 2. This fixture does not contact a node or represent a real transaction.
 
+## Review an exact duplicate example
+
+The synthetic \`examples/exact-duplicate.json\` file repeats the same authorization tuple. Run it with:
+
+\`\`\`powershell
+py .\eip7702_auth_review.py .\examples\exact-duplicate.json --format text
+\`\`\`
+
+The report should flag the repeated tuple and exit with code 1. The sample values are illustrative; the tool does not verify their signature.
+
 ## Scope and limits
 
 This is a static input checker, not a wallet or transaction simulator. Range checks can identify impossible signature fields but do not recover the authority from `y_parity`, `r`, and `s` or verify a signature. It also does not check the target contract's bytecode, model execution, or establish that a delegation is safe. Review the target code and the wallet's transaction preview before signing. A valid signature can authorize code with broad access to the account.
