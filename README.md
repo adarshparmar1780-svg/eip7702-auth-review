@@ -50,11 +50,11 @@ The tool should print an input error containing the provider's code and message,
 
 ## Review an exact duplicate example
 
-The synthetic \`examples/exact-duplicate.json\` file repeats the same authorization tuple. Run it with:
+The synthetic `examples/exact-duplicate.json` file repeats the same authorization tuple. Run it with:
 
-\`\`\`powershell
+```powershell
 py .\eip7702_auth_review.py .\examples\exact-duplicate.json --format text
-\`\`\`
+```
 
 The report should flag the repeated tuple and exit with code 1. The sample values are illustrative; the tool does not verify their signature.
 
