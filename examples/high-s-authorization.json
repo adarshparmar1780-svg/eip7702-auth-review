@@ -1,0 +1,13 @@
+{
+  "transaction_chain_id": 1,
+  "authorization_list": [
+    [
+      1,
+      "0x1111111111111111111111111111111111111111",
+      0,
+      0,
+      "0x1",
+      "0x7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a1"
+    ]
+  ]
+}
