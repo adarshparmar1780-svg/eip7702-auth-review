@@ -58,6 +58,17 @@ py .\eip7702_auth_review.py .\examples\exact-duplicate.json --format text
 
 The report should flag the repeated tuple and exit with code 1. The sample values are illustrative; the tool does not verify their signature.
 
+
+## Review a high-s signature example
+
+The synthetic `examples/high-s-authorization.json` file uses an `s` value just above the low-s limit. Run it with:
+
+```powershell
+py .\eip7702_auth_review.py .\examples\high-s-authorization.json --format text
+```
+
+The report should flag the signature field and exit with code 1. This checks the scalar range only; it does not verify the signature.
+
 ## Scope and limits
 
 This is a static input checker, not a wallet or transaction simulator. Range checks can identify impossible signature fields but do not recover the authority from `y_parity`, `r`, and `s` or verify a signature. It also does not check the target contract's bytecode, model execution, or establish that a delegation is safe. Review the target code and the wallet's transaction preview before signing. A valid signature can authorize code with broad access to the account.
