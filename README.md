@@ -33,7 +33,7 @@ The command prints a JSON report by default or a text report with `--format text
 The synthetic `examples/chain-mismatch.json` file uses transaction chain ID 1 and authorization chain ID 5. Run it with:
 
 ```powershell
-py .\\eip7702_auth_review.py .\\examples\\chain-mismatch.json --format text
+py .\eip7702_auth_review.py .\examples\chain-mismatch.json --format text
 ```
 
 The report should flag that the authorization's chain ID differs from the transaction chain. The example values are illustrative and are not a signed authorization.
@@ -43,7 +43,7 @@ The report should flag that the authorization's chain ID differs from the transa
 The synthetic `examples/rpc-error-response.json` file shows the shape of a JSON-RPC error response when a transaction lookup fails. Run it with:
 
 ```powershell
-py .\\eip7702_auth_review.py .\\examples\\rpc-error-response.json
+py .\eip7702_auth_review.py .\examples\rpc-error-response.json
 ```
 
 The tool should print an input error containing the provider's code and message, then exit with code 2. This fixture does not contact a node or represent a real transaction.
@@ -57,7 +57,6 @@ py .\eip7702_auth_review.py .\examples\exact-duplicate.json --format text
 ```
 
 The report should flag the repeated tuple and exit with code 1. The sample values are illustrative; the tool does not verify their signature.
-
 
 ## Review a high-s signature example
 
