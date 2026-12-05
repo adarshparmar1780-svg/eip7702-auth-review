@@ -143,7 +143,7 @@ def main():
     parser.add_argument("--format", choices=("json", "text"), default="json", help="report format (default: json)")
     args = parser.parse_args()
     try:
-        document = json.loads(args.input.read_text(encoding="utf-8"))
+        document = json.loads(args.input.read_text(encoding="utf-8-sig"))
         if isinstance(document, dict) and document.get("jsonrpc") == "2.0":
             if "error" in document:
                 error = document["error"]
