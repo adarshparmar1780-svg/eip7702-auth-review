@@ -19,6 +19,15 @@ class InputError(ValueError):
     pass
 
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise InputError(f"duplicate JSON object key: {key}")
+        result[key] = value
+    return result
+
+
 def format_text(report):
     lines = [
         "EIP-7702 authorization review",
@@ -143,7 +152,7 @@ def main():
     parser.add_argument("--format", choices=("json", "text"), default="json", help="report format (default: json)")
     args = parser.parse_args()
     try:
-        document = json.loads(args.input.read_text(encoding="utf-8-sig"))
+        document = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=reject_duplicate_keys)
         if isinstance(document, dict) and document.get("jsonrpc") == "2.0":
             if "error" in document:
                 error = document["error"]
