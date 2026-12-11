@@ -26,6 +26,8 @@ It also accepts the object form returned by `eth_getTransactionByHash`: top-leve
 
 The included example uses synthetic values for demonstration; it is not a signed authorization.
 
+JSON objects with duplicate field names are rejected, including duplicate keys nested inside JSON-RPC authorization objects.
+
 The command prints a JSON report by default or a text report with `--format text`. It exits with `0` when no authorization-list, chain-ID, or signature-field issue was detected, `1` for an exact duplicate tuple, a chain ID that does not match the transaction, or a signature field outside the recovery ranges, and `2` for malformed input or fields outside their encoded bounds. Notes about chain ID `0` do not change the exit code.
 
 ## Review a chain mismatch example
